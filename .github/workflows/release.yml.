@@ -1,0 +1,52 @@
+name: Crea Penz
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: npm install && npx cap add android && node sicurezza-android.mjs && npx cap sync android
+      - run: |
+          sed -i "s/versionCode 1$/versionCode $((100+GITHUB_RUN_NUMBER))/; s/versionName \"1.0\"/versionName \"1.0.$GITHUB_RUN_NUMBER\"/" android/app/build.gradle
+          cd android && chmod +x gradlew && ./gradlew assembleRelease
+      - env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+        run: |
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/k.jks"
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner sign --ks "$RUNNER_TEMP/k.jks" --ks-key-alias penz --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out Penz.apk android/app/build/outputs/apk/release/app-release-unsigned.apk
+      - uses: actions/upload-artifact@v4
+        with: {name: apk, path: Penz.apk}
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install
+      - run: npm version "1.0.$env:GITHUB_RUN_NUMBER" --no-git-tag-version --allow-same-version
+      - run: npx electron-builder --win nsis --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win
+          path: |
+            dist/*.exe
+            dist/*.blockmap
+            dist/latest.yml
+  pubblica:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "v1.0.$GITHUB_RUN_NUMBER" out/* --repo "$GITHUB_REPOSITORY" --title "Penz 1.0.$GITHUB_RUN_NUMBER" --latest
