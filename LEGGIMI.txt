@@ -1,0 +1,19 @@
+Penz - serve Node.js 20 o superiore (e Android Studio per il telefono).
+Apri un terminale in questa cartella:  npm install
+ANDROID:  npm run android   -> in Android Studio premi Run, oppure Build > Build APK
+WINDOWS:  npm run windows (prova)   npm run exe (installer in dist/)
+
+PORTARE I TUOI DATI: nella vecchia web app Impostazioni > Esporta, poi nella nuova importa quel file.
+Dopo, cancella quel file: non è cifrato.
+SINCRONIZZAZIONE ISTANTANEA (piano gratuito Spark, una volta sola)
+1. console.firebase.google.com > Crea progetto (Analytics non serve)
+2. Authentication > Inizia > Email/Password > attiva
+3. Firestore Database > Crea (modalità produzione, regione europea)
+4. Scheda Regole: incolla il contenuto di firestore.rules > Pubblica
+5. Impostazioni progetto > Le tue app > Web (</>) > copia firebaseConfig
+6. In Penz > Impostazioni: incolla la configurazione, poi email e password. Ripeti sul secondo dispositivo.
+Se dimentichi la password, i dati nel cloud non si recuperano.
+"Cancella tutti i dati" cancella anche sugli altri dispositivi.
+
+SICUREZZA: PIN facoltativo (4-12 cifre) o impronta, blocco dopo 30 secondi, file cifrato AES-256, niente screenshot, backup Android disattivato.
+Limite: il PIN protegge l'accesso, il database locale non è cifrato. Se dimentichi il PIN devi reinstallare (ti serve un export).

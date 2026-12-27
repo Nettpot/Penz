@@ -1,0 +1,12 @@
+#lock{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0b1f3a;color:#fff;text-align:center}
+#lock[hidden]{display:none} body.locked>:not(#lock){visibility:hidden}
+#lock form{display:grid;gap:14px;justify-items:center;width:min(300px,85vw)}
+#lock img{width:88px} #lock h2,#lock p{margin:0;color:#fff}
+#lock input{width:100%;text-align:center;font-size:24px;letter-spacing:8px;padding:12px;border-radius:14px;border:1px solid #22d3ee;background:#fff;color:#0b1f3a}
+#lock button{width:100%;padding:13px;border:0;border-radius:14px;background:#2f6bff;color:#fff;font-weight:600}
+body{font-variant-numeric:tabular-nums;font-family:"Segoe UI Variable Text",system-ui,Roboto,sans-serif}
+.card{border-radius:18px} button:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+@media(min-width:900px){main{max-width:960px;margin-inline:auto}}
+.vcard{border-radius:24px!important;border:1px solid rgba(255,255,255,.22)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--wc) 85%,#fff),var(--wc) 45%,color-mix(in srgb,var(--wc) 70%,#000))!important;box-shadow:0 10px 24px color-mix(in srgb,var(--wc) 35%,transparent)!important;transition:transform .2s}
+.vcard:active{transform:scale(.97)}
+#sForm{display:grid;gap:8px} input[type=color]{width:48px;height:36px;vertical-align:middle;border:0;background:none}
